@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="vi">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+        <title>Noel Dlove · Thiệp Giáng sinh</title>
+        <link rel="stylesheet" href="assets/fonts/typefaces.css?v=741c5d01bd4e">
+        <link rel="stylesheet" href="assets/fonts/glass-serif.css?v=09042d7a475d">
+        <link rel="stylesheet" href="style.css?v=a30e607d6800">
+        <link rel="stylesheet" href="assets/creator-follow.css?v=1f270d46a88e">
+    </head>
+    <body>
+        <header>
+            <a class="brand" href="index.html" aria-label="Chọn loại cây thông" title="Chọn loại cây thông">
+                <span class="brand-back" aria-hidden="true">&#8249;</span>
+                <span>Noel</span>
+                <img src="assets/dlove.png" alt="" width="88" height="39">
+            </a>
+            <span class="head-rule"></span>
+            <span class="docname">Thiệp Giáng sinh</span>
+            <div class="spacer"></div>
+            <div class="history">
+                <button id="undo" aria-label="Hoàn tác" title="Hoàn tác (Ctrl Z)" data-icon="undo"></button>
+                <button id="redo" aria-label="Làm lại" title="Làm lại" data-icon="redo"></button>
+            </div>
+            <button id="export" class="primary">
+                <i data-icon="download"></i>
+                <span>Tải ảnh</span>
+            </button>
+        </header>
+        <main>
+            <nav class="rail" aria-label="Thư viện thiết kế">
+                <button data-tab="elements" class="active">
+                    <i data-icon="shapes"></i>Thành phần
+                </button>
+                <button data-tab="cats">
+                    <i data-icon="cat"></i>Mèo Noel
+                </button>
+                <button data-tab="texts">
+                    <i data-icon="type"></i>Văn bản
+                </button>
+                <button data-tab="background">
+                    <i data-icon="scene"></i>Phông nền
+                </button>
+                <button id="add-image" aria-label="Thêm ảnh từ máy">
+                    <i data-icon="image-add"></i>Thêm ảnh
+                </button>
+            </nav>
+            <section class="library" id="library" aria-labelledby="panel-title">
+                <div class="libhead">
+                    <h1 id="panel-title">Thành phần</h1>
+                    <button class="mobile-only" id="library-close" aria-label="Đóng thư viện">Đóng</button>
+                </div>
+                <div id="library-content"></div>
+            </section>
+            <section class="workspace">
+                <div class="bar">
+                    <span id="touch-hint" class="mobile-only">Chạm vào chữ hoặc sticker để chỉnh sửa</span>
+                    <span class="board-name">
+                        <i data-icon="layout"></i>Trang thiết kế
+                    </span>
+                    <div id="photo-tools" class="actions" role="group" aria-label="Chỉnh ảnh nền" hidden>
+                        <span>Kéo ảnh để căn nền</span>
+                        <button id="photo-minus" data-short="Thu nhỏ" aria-label="Thu nhỏ ảnh nền" title="Thu nhỏ ảnh nền" data-icon="minus"></button>
+                        <button id="photo-plus" data-short="Phóng to" aria-label="Phóng to ảnh nền" title="Phóng to ảnh nền" data-icon="plus"></button>
+                        <button id="photo-turn" data-short="Xoay" aria-label="Xoay ảnh nền 90°" title="Xoay ảnh nền 90°" data-icon="rotate"></button>
+                        <button id="photo-reset" title="Đặt lại ảnh nền">Đặt lại</button>
+                        <button id="photo-done" class="primary">Xong</button>
+                    </div>
+                    <div class="actions" id="actions">
+                        <button id="edit" data-short="Sửa chữ" title="Sửa nội dung" aria-label="Sửa nội dung" data-icon="edit"></button>
+                        <button id="cutout" hidden>
+                            <i data-icon="cutout"></i>
+                            <span>Xóa nền</span>
+                        </button>
+                        <button id="smaller" data-short="Thu nhỏ" title="Thu nhỏ thành phần" aria-label="Thu nhỏ thành phần" data-icon="minus"></button>
+                        <button id="larger" data-short="Phóng to" title="Phóng to thành phần" aria-label="Phóng to thành phần" data-icon="plus"></button>
+                        <button id="rotate" data-short="Xoay" title="Xoay 15°" aria-label="Xoay 15°" data-icon="rotate"></button>
+                        <button id="more-actions" data-short="Thêm" class="mobile-only" aria-controls="extra-tools" aria-expanded="false" aria-label="Thêm công cụ" data-icon="more"></button>
+                        <div id="extra-tools">
+                            <label class="tool-field">
+                                <span class="mobile-only">Kiểu chữ</span>
+                                <select id="typeface" aria-label="Kiểu chữ" title="Kiểu chữ" hidden></select>
+                            </label>
+                            <label class="tool-field">
+                                <span class="mobile-only">Màu chữ</span>
+                                <input type="color" id="ink" aria-label="Màu chữ" title="Màu chữ" hidden>
+                            </label>
+                            <button id="copytext" data-short="Chép chữ" title="Sao chép cây dạng chữ" aria-label="Sao chép cây dạng chữ" hidden>Aa</button>
+                            <button id="duplicate" data-short="Nhân đôi" title="Nhân đôi" aria-label="Nhân đôi" data-icon="copy"></button>
+                            <button id="remove" data-short="Xóa" title="Xóa" aria-label="Xóa" data-icon="trash"></button>
+                        </div>
+                    </div>
+                </div>
+                <div class="desk" id="desk">
+                    <div class="sheetbox">
+                        <div class="sheetlabel">
+                            <b>Trang 1</b>
+                            <span>Thiệp Giáng sinh</span>
+                        </div>
+                        <svg id="art" xmlns="http://www.w3.org/2000/svg" aria-label="Thiệp Giáng sinh có thể chỉnh sửa">
+                            <g id="card-content">
+                                <g id="scenery"></g>
+                                <g id="snowfall" fill="white" aria-hidden="true" pointer-events="none"></g>
+                                <g id="objects"></g>
+                            </g>
+                            <g id="selection"></g>
+                        </svg>
+                    </div>
+                </div>
+                <div class="status">
+                    <span>
+                        <b></b>
+                        <span id="card-size"></span>
+                    </span>
+                    <div>
+                        <button id="zoomout" aria-label="Thu nhỏ trang" data-icon="minus"></button>
+                        <button id="fit" title="Vừa khung">100%</button>
+                        <button id="zoomin" aria-label="Phóng to trang" data-icon="plus"></button>
+                        <button id="open-preview" aria-label="Xem toàn màn hình" aria-haspopup="dialog" aria-controls="card-preview" title="Xem toàn màn hình">
+                            <i data-icon="expand"></i>
+                            <span>Toàn màn hình</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <section id="card-preview" role="dialog" aria-modal="true" aria-label="Xem thiệp toàn màn hình" hidden>
+            <svg id="preview-art" role="img" aria-label="Thiệp Giáng sinh">
+                <svg id="preview-page" overflow="hidden">
+                    <use href="#card-content"></use>
+                </svg>
+            </svg>
+            <button id="close-preview" title="Thoát toàn màn hình (Esc)">
+                <i data-icon="collapse"></i>Thoát
+            </button>
+        </section>
+        <dialog id="save-photo" aria-labelledby="save-photo-title" aria-describedby="save-photo-hint">
+            <div class="save-photo-heading">
+                <h2 id="save-photo-title">Lưu ảnh thiệp</h2>
+                <button type="button" id="close-save-photo" autofocus>Đóng</button>
+            </div>
+            <img id="exported-photo" alt="Ảnh thiệp Noel của bạn">
+            <p id="save-photo-hint" aria-live="polite">Nhấn giữ ảnh rồi chọn Lưu hình ảnh.</p>
+            <button type="button" id="share-photo" class="primary" hidden>Lưu ảnh</button>
+        </dialog>
+        <dialog id="starter" aria-labelledby="starter-label">
+            <form method="dialog">
+                <section class="starter-intro">
+                    <span id="starter-sample" aria-hidden="true"></span>
+                    <label for="starter-name" id="starter-label">Tên trên cây thông</label>
+                </section>
+                <input id="starter-name" name="name" placeholder="Ví dụ: Trần Đăng Duy" autocomplete="name" enterkeyhint="done" maxlength="60" pattern=".*\S.*" title="Vui lòng nhập tên trên cây thông." required autofocus>
+                <div>
+                    <button type="submit" value="create" class="primary">Áp dụng</button>
+                </div>
+            </form>
+        </dialog>
+        <script>
+            // Accept the name while the editor's image libraries load.
+            const starter = document.getElementById('starter');
+            starter.showModal();
+        </script>
+        <dialog id="cutout-dialog" aria-labelledby="cutout-title">
+            <h2 id="cutout-title">Xóa nền sticker</h2>
+            <p role="status" id="cutout-status"></p>
+            <button id="cancel-cutout">Hủy</button>
+        </dialog>
+        <input id="object-photo-input" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+        <input id="photo-input" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+        <dialog id="editor">
+            <form method="dialog">
+                <label for="value" id="editlabel">Nội dung</label>
+                <input id="value" maxlength="60" required>
+                <section id="tree-options" hidden>
+                    <fieldset id="tree-styles">
+                        <legend>Cách xếp chữ</legend>
+                        <label>
+                            <input type="radio" name="treeStyle" value="letters" checked>Mỗi dòng thêm một chữ cái
+                        </label>
+                        <label>
+                            <input type="radio" name="treeStyle" value="words">Mỗi dòng thêm một từ
+                        </label>
+                        <label>
+                            <input type="radio" name="treeStyle" value="prefix">Ghép chữ từ đầu tên
+                        </label>
+                        <label>
+                            <input type="radio" name="treeStyle" value="suffix">Ghép chữ từ cuối tên
+                        </label>
+                    </fieldset>
+                    <pre id="tree-preview" aria-label="Xem trước các dòng chữ"></pre>
+                </section>
+                <div>
+                    <button type="button" id="cancel">Hủy</button>
+                    <button class="primary">Áp dụng</button>
+                </div>
+            </form>
+        </dialog>
+        <dialog id="copy-dialog">
+            <form method="dialog">
+                <label for="plain-tree">Sao chép cây chữ</label>
+                <textarea id="plain-tree" readonly></textarea>
+                <div>
+                    <button class="primary">Xong</button>
+                </div>
+            </form>
+        </dialog>
+        <output id="notice" role="status"></output>
+        <script src="assets/christmas-stickers.js?v=1aadb854096f"></script>
+        <script src="assets/noel-cats.js?v=abfa2fb3dcd0"></script>
+        <script src="assets/winter-backgrounds.js?v=2cb6ed2f9e4a"></script>
+        <script src="assets/keepsake-art.js?v=4be5bbdc716d"></script>
+        <script src="assets/stained-glass-art.js?v=6767632313d3"></script>
+        <script src="stained-glass-tree.js?v=5c3c3f1dbfe2"></script>
+        <script src="keepsake-trees.js?v=e8c02b2f128d"></script>
+        <script src="tree-templates.js?v=727237f94aeb"></script>
+        <script src="sticker-cutout.js?v=96ae0bb839e6"></script>
+        <script src="assets/creator-follow.js?v=4dcb49d72e1f"></script>
+        <script src="app.js?v=1d1b4cbf9ca2"></script>
+    </body>
+</html>

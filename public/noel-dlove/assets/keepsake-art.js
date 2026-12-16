@@ -1,0 +1,1 @@
+window.KEEPSAKE_ART = {};

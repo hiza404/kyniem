@@ -1417,12 +1417,14 @@ export class CentralSphere {
         });
 
         // Khi load trang, nếu có config trong URL thì tự động render lại
-        window.addEventListener('DOMContentLoaded', () => {
+        const initHashAndOverlay = () => {
             const hash = window.location.hash;
             const overlay = document.getElementById('flower-loading-overlay');
             // Nếu là web con thì bật overlay ngay khi bắt đầu load
             if ((hash.startsWith('#id=') || hash.startsWith('#config=')) && overlay) {
                 overlay.style.display = 'block';
+            } else if (overlay) {
+                overlay.style.display = 'none';
             }
 
             // Helper: cơ chế chờ đủ điều kiện trước khi ẩn overlay trên web con
@@ -1683,6 +1685,9 @@ export class CentralSphere {
                                 }
                             }, 200); // Đợi 0.2 giây sau khi overlay tắt
                         }
+                    }).catch((err) => {
+                        console.error('Lỗi tải dữ liệu tinh cầu:', err);
+                        if (overlay) overlay.style.display = 'none';
                     });
             } else if (hash.startsWith('#config=')) {
                 try {
@@ -1845,10 +1850,15 @@ export class CentralSphere {
                         }
                     }, 100); // Chỉ đợi 0.1 giây
                 } catch (e) {
-                    // Nếu lỗi thì bỏ qua
+                    if (overlay) overlay.style.display = 'none';
                 }
             }
-        });
+        };
+        if (document.readyState === 'loading') {
+            window.addEventListener('DOMContentLoaded', initHashAndOverlay);
+        } else {
+            initHashAndOverlay();
+        }
 
         // Khởi tạo voucher
         const getDynamicPrice = () => this.calculateTotalPrice();
