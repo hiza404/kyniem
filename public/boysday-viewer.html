@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Quốc tế đàn ông 19/11 · DLove</title>
+  <link rel="icon" type="image/png" href="/assets/images/icons/couple.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Pacifico&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+      background: radial-gradient(circle at top, #fff7f4 0%, #f9efea 55%, #f4dfd8 100%);
+      color: #4a2c35;
+      min-height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .stage {
+      display: none;
+      width: 100%;
+      max-width: 460px;
+      min-height: 100vh;
+      padding: 72px 18px 80px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      animation: fadeUp .45s ease;
+    }
+    .stage.active { display: flex; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    /* Top Nav Pills */
+    .stage-tabs {
+      position: fixed;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 40;
+      display: flex;
+      gap: 4px;
+      padding: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(10px);
+      border: 1px solid #f0d7df;
+      box-shadow: 0 6px 20px rgba(155, 77, 102, 0.1);
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #8b6872;
+      cursor: pointer;
+      transition: all .2s;
+    }
+    .tab-btn.active {
+      background: #9e4b68;
+      color: #fff;
+    }
+
+    .music-btn {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 50;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid #eccfd8;
+      background: #fff;
+      box-shadow: 0 6px 18px rgba(158, 75, 104, 0.18);
+      cursor: pointer;
+      font-size: 18px;
+    }
+
+    /* Stage 1: Chibi & Door */
+    .speech-bubble {
+      background: linear-gradient(135deg, #f9a8c4, #f472a2);
+      color: #fff;
+      padding: 18px 22px;
+      border-radius: 24px;
+      border: 3px solid #fff;
+      box-shadow: 0 12px 28px rgba(244, 114, 162, 0.28);
+      text-align: center;
+      font-family: 'Pacifico', cursive;
+      font-size: 20px;
+      margin-bottom: 18px;
+      position: relative;
+      animation: floatY 3.5s ease-in-out infinite;
+    }
+    .btn-go {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 7px 22px;
+      border-radius: 999px;
+      border: 2px solid #fff;
+      background: rgba(255,255,255,0.28);
+      color: #fff;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform .15s, background .15s;
+    }
+    .btn-go:hover { transform: scale(1.06); background: rgba(255,255,255,0.45); }
+
+    .door-scene {
+      position: relative;
+      width: 300px;
+      height: 310px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .arch-door {
+      width: 195px;
+      height: 270px;
+      border-radius: 100px 100px 0 0;
+      border: 5px solid #e6c589;
+      background: linear-gradient(180deg, #f7ccd8 0%, #f1b5c7 100%);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      padding: 10px;
+      box-shadow: 0 18px 40px rgba(158, 75, 104, 0.16);
+      position: relative;
+    }
+    .door-panel {
+      border: 2px solid rgba(255,255,255,0.7);
+      border-radius: 70px 0 0 0;
+      background: rgba(255,255,255,0.2);
+      position: relative;
+    }
+    .door-panel:last-child { border-radius: 0 70px 0 0; }
+    .door-knob {
+      position: absolute;
+      top: 52%;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #e6c589;
+      border: 1.5px solid #b58c44;
+    }
+    .door-panel:first-child .door-knob { right: 8px; }
+    .door-panel:last-child .door-knob { left: 8px; }
+
+    .chibi-img {
+      position: absolute;
+      left: 6px;
+      bottom: 0;
+      height: 205px;
+      object-fit: contain;
+      filter: drop-shadow(0 10px 16px rgba(0,0,0,0.12));
+      animation: floatY 4s ease-in-out infinite;
+    }
+    .deco-butterfly {
+      position: absolute;
+      right: 14px;
+      top: 40px;
+      width: 68px;
+      opacity: 0.9;
+    }
+
+    /* Stage 2: Merge Game */
+    .game-card {
+      background: #fff;
+      border: 1px solid #f0d7df;
+      border-radius: 24px;
+      padding: 20px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 14px 34px rgba(158, 75, 104, 0.1);
+    }
+    .game-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 16px 0;
+    }
+    .tile {
+      aspect-ratio: 1;
+      border-radius: 16px;
+      border: 2px solid #f4dbe4;
+      background: #fff8fa;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform .15s, border-color .15s;
+      padding: 6px;
+    }
+    .tile.selected { border-color: #f43f7e; transform: scale(1.05); background: #ffeaf1; }
+    .tile img { width: 58%; height: 58%; object-fit: contain; }
+    .tile span { font-size: 10px; font-weight: 700; color: #9e4b68; margin-top: 4px; }
+
+    /* Stage 3: Memory Space */
+    .wishes-list {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .wish-pill {
+      background: #fff;
+      border: 1px solid #f0d7df;
+      border-radius: 16px;
+      padding: 12px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #6b3b4b;
+      box-shadow: 0 6px 16px rgba(158, 75, 104, 0.06);
+      text-align: center;
+    }
+    .memory-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      width: 100%;
+      margin-bottom: 18px;
+    }
+    .memory-card {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 3px solid #fff;
+      box-shadow: 0 8px 22px rgba(158, 75, 104, 0.14);
+      aspect-ratio: 1;
+      background: #fff;
+    }
+    .memory-card img, .memory-card video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Stage 4: Letter */
+    .letter-card {
+      background: #fff;
+      border: 1px solid #f0d7df;
+      border-radius: 24px;
+      padding: 24px 20px;
+      width: 100%;
+      box-shadow: 0 16px 40px rgba(158, 75, 104, 0.12);
+    }
+    .letter-body {
+      white-space: pre-line;
+      font-size: 14.5px;
+      line-height: 1.7;
+      color: #4a2c35;
+      margin-bottom: 16px;
+    }
+    .letter-media {
+      width: 100%;
+      max-height: 240px;
+      object-fit: cover;
+      border-radius: 16px;
+      margin-bottom: 10px;
+    }
+    .btn-primary {
+      width: 100%;
+      padding: 12px 18px;
+      border-radius: 14px;
+      border: none;
+      background: linear-gradient(135deg, #9e4b68, #c46888);
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <nav class="stage-tabs">
+    <button class="tab-btn active" data-stage="0">Chibi</button>
+    <button class="tab-btn" data-stage="1">Trò chơi</button>
+    <button class="tab-btn" data-stage="2">Không gian</button>
+    <button class="tab-btn" data-stage="3">Lá thư</button>
+    <button class="tab-btn" data-stage="4">Bó hoa</button>
+  </nav>
+
+  <button class="music-btn" id="musicBtn" title="Bật/tắt nhạc">🎵</button>
+  <audio id="bgAudio" loop></audio>
+
+  <!-- Stage 0: Chibi & Door -->
+  <section class="stage active" id="stage0">
+    <div class="speech-bubble">
+      <div id="bubbleText">Anh ơi, đi cùng em nhé ♡</div>
+      <button class="btn-go" id="btnStart">Đi →</button>
+    </div>
+    <div class="door-scene">
+      <div class="arch-door">
+        <div class="door-panel"><div class="door-knob"></div></div>
+        <div class="door-panel"><div class="door-knob"></div></div>
+      </div>
+      <img src="/assets/boys-day/chibi-body.png" alt="Chibi" class="chibi-img">
+      <img src="/assets/boys-day/pink-decorations.png" alt="" class="deco-butterfly">
+    </div>
+  </section>
+
+  <!-- Stage 1: Merge Game -->
+  <section class="stage" id="stage1">
+    <div class="game-card">
+      <h2 style="font-size:18px;margin-bottom:4px;">🧩 Trò chơi ghép ảnh</h2>
+      <p style="font-size:12.5px;color:#8b6872;">Chạm 2 hình giống nhau để ghép thành cấp cao hơn!</p>
+      <div class="game-grid" id="gameGrid"></div>
+      <button class="btn-primary" id="btnSkipGame">Mở cửa vào không gian kỷ niệm →</button>
+    </div>
+  </section>
+
+  <!-- Stage 2: Memory Space -->
+  <section class="stage" id="stage2">
+    <h2 style="font-size:20px;font-weight:800;margin-bottom:14px;">✨ Không gian kỷ niệm</h2>
+    <div class="wishes-list" id="wishesList"></div>
+    <div class="memory-grid" id="memoryGrid"></div>
+    <button class="btn-primary" id="btnToLetter">Mở lá thư dành riêng cho anh 💌</button>
+  </section>
+
+  <!-- Stage 3: Letter -->
+  <section class="stage" id="stage3">
+    <div class="letter-card">
+      <h2 style="font-family:'Pacifico',cursive;font-size:24px;color:#9e4b68;margin-bottom:12px;">💌 Gửi anh</h2>
+      <div class="letter-body" id="letterBody"></div>
+      <img id="letterImg" class="letter-media" style="display:none" alt="">
+      <video id="letterVid" class="letter-media" controls playsinline loop muted style="display:none"></video>
+      <div id="letterCap" style="text-align:center;font-weight:700;color:#9e4b68;margin-bottom:14px;"></div>
+      <button class="btn-primary" id="btnToBouquet">Nhận bó hoa yêu thương 💐</button>
+    </div>
+  </section>
+
+  <!-- Stage 4: Bouquet -->
+  <section class="stage" id="stage4">
+    <div class="letter-card" style="text-align:center;">
+      <img src="/assets/couple/couple.webp" alt="Couple" style="width:170px;margin:0 auto 14px;display:block;border-radius:18px;">
+      <h2 style="font-family:'Pacifico',cursive;font-size:26px;color:#9e4b68;margin-bottom:8px;">Mãi bên nhau nhé ♥</h2>
+      <p style="font-size:14px;color:#6b3b4b;margin-bottom:18px;">Cảm ơn anh vì đã luôn ở đây và là điều tuyệt vời nhất!</p>
+      <button class="btn-primary" onclick="goStage(0)">↺ Xem lại từ đầu</button>
+    </div>
+  </section>
+
+  <script src="/templates.js"></script>
+  <script>
+    const stages = Array.from(document.querySelectorAll('.stage'));
+    const tabs = Array.from(document.querySelectorAll('.tab-btn'));
+
+    function goStage(idx) {
+      stages.forEach((s, i) => s.classList.toggle('active', i === idx));
+      tabs.forEach((t, i) => t.classList.toggle('active', i === idx));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    tabs.forEach(t => t.addEventListener('click', () => goStage(Number(t.dataset.stage))));
+
+    const audio = document.getElementById('bgAudio');
+    const musicBtn = document.getElementById('musicBtn');
+    let musicStarted = false;
+    function ensureMusic() {
+      if (!audio.src) return;
+      if (!musicStarted) {
+        audio.play().then(() => { musicStarted = true; musicBtn.textContent = '🔊'; }).catch(() => {});
+      }
+    }
+    musicBtn.onclick = () => {
+      if (audio.paused) {
+        audio.play().then(() => { musicBtn.textContent = '🔊'; }).catch(() => {});
+      } else {
+        audio.pause();
+        musicBtn.textContent = '🔇';
+      }
+    };
+
+    document.getElementById('btnStart').onclick = () => { ensureMusic(); goStage(1); };
+    document.getElementById('btnSkipGame').onclick = () => { ensureMusic(); goStage(2); };
+    document.getElementById('btnToLetter').onclick = () => goStage(3);
+    document.getElementById('btnToBouquet').onclick = () => goStage(4);
+
+    // Simple interactive merge puzzle
+    const faces = [
+      { level: 1, label: 'Ngốc nghếch', img: '/assets/boys-day/merge-game/face-1.png' },
+      { level: 2, label: 'Đáng yêu', img: '/assets/boys-day/merge-game/face-2.png' },
+      { level: 3, label: 'Chút nhớ', img: '/assets/boys-day/merge-game/face-3.png' },
+      { level: 4, label: 'Chút thương', img: '/assets/boys-day/merge-game/face-4.png' },
+      { level: 5, label: 'Mở cửa ♥', img: '/assets/boys-day/merge-game/face-5.png' },
+    ];
+    let tiles = [1, 1, 2, 2, 1, 3];
+    let selectedIdx = null;
+    function renderGame() {
+      const grid = document.getElementById('gameGrid');
+      grid.innerHTML = '';
+      tiles.forEach((lvl, idx) => {
+        const f = faces[Math.min(lvl - 1, faces.length - 1)];
+        const el = document.createElement('button');
+        el.type = 'button';
+        el.className = 'tile' + (selectedIdx === idx ? ' selected' : '');
+        el.innerHTML = `<img src="${f.img}" alt=""><span>${f.label}</span>`;
+        el.onclick = () => {
+          if (selectedIdx === null) {
+            selectedIdx = idx;
+          } else if (selectedIdx === idx) {
+            selectedIdx = null;
+          } else {
+            if (tiles[selectedIdx] === tiles[idx] && tiles[idx] < 5) {
+              tiles[idx]++;
+              tiles[selectedIdx] = 1 + Math.floor(Math.random() * 2);
+              if (tiles[idx] >= 5) setTimeout(() => goStage(2), 450);
+            }
+            selectedIdx = null;
+          }
+          renderGame();
+        };
+        grid.appendChild(el);
+      });
+    }
+    renderGame();
+
+    async function loadConfig() {
+      const params = new URLSearchParams(location.search);
+      let cfg = null;
+      if (params.get('preview') === '1') {
+        try { cfg = JSON.parse(localStorage.getItem('WOMENDAY_CONFIG') || 'null'); } catch {}
+      } else if (params.get('id')) {
+        try {
+          const res = await fetch('/api/gifts/' + encodeURIComponent(params.get('id'))).then(r => r.json());
+          if (res && res.success) cfg = res.data;
+        } catch {}
+      }
+      if (!cfg && Array.isArray(window.DLOVE_TEMPLATES)) {
+        const tpl = window.DLOVE_TEMPLATES.find(t => t.id === (params.get('template') || 'boysday'));
+        if (tpl) cfg = tpl.config;
+      }
+      cfg = cfg || {};
+
+      if (cfg.appTitle) document.title = cfg.appTitle;
+      if (cfg.bgMusic) audio.src = cfg.bgMusic;
+      audio.volume = cfg.bgVolume ?? 0.55;
+
+      const wishes = cfg.morphTexts && cfg.morphTexts.length ? cfg.morphTexts : ['Thật may vì có anh.', 'Cứ là chính anh nhé.', 'Em luôn ở đây.'];
+      document.getElementById('wishesList').innerHTML = wishes.map(w => `<div class="wish-pill">${w}</div>`).join('');
+
+      const imgs = cfg.sphereImages && cfg.sphereImages.length ? cfg.sphereImages : ['/assets/vuon-hoa/originals/original-01.jpg', '/assets/vuon-hoa/originals/original-02.jpg'];
+      document.getElementById('memoryGrid').innerHTML = imgs.map(u => {
+        if (/\.(mp4|webm|mov)(\?.*)?$/i.test(u)) {
+          return `<div class="memory-card"><video src="${u}" muted loop autoplay playsinline></video></div>`;
+        }
+        return `<div class="memory-card"><img src="${u}" alt=""></div>`;
+      }).join('');
+
+      const letter = cfg.letter || {};
+      document.getElementById('letterBody').textContent = letter.text || 'Chúc anh luôn bình yên và hạnh phúc!';
+      document.getElementById('letterCap').textContent = letter.caption || '♥';
+      if (letter.video) {
+        const v = document.getElementById('letterVid');
+        v.src = letter.video;
+        v.style.display = 'block';
+      } else if (letter.image) {
+        const img = document.getElementById('letterImg');
+        img.src = letter.image;
+        img.style.display = 'block';
+      }
+    }
+    loadConfig();
+  </script>
+</body>
+</html>

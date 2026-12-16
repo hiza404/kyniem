@@ -1,0 +1,42 @@
+{
+  "websiteId": "e0c7194b6d25b713",
+  "appTitle": "Món Quà Nhỏ",
+  "appIcon": "assets/images/icons/couple.png",
+  "enableWebsiteInfo": false,
+  "enablePasscode": false,
+  "enableMorphEffect": true,
+  "enableSphere": true,
+  "enableSphereFlyingImages": true,
+  "enableLetter": true,
+  "passcode": "",
+  "passcodeTitle": "",
+  "passcodeSubtitle": "",
+  "morphTexts": [
+    "Chúc bé iu của anh",
+    "Ngày Phụ Nữ Việt Nam",
+    "vui vẻ !"
+  ],
+  "particleImage": "assets/images/custom/img-mv9frtgn-7bb8fc7e.webp",
+  "sphereImages": [
+    "assets/images/custom/img-mv9frv3k-02fbcba8.webp",
+    "assets/images/custom/img-mv9frv3g-691ccc87.webp",
+    "assets/images/custom/img-mv9frv3i-5859b942.webp",
+    "assets/images/custom/img-mv9frv28-0e15718d.webp",
+    "assets/images/custom/img-mv9frw80-a6ee58f2.webp",
+    "assets/images/custom/img-mv9frwat-7bd64e51.webp",
+    "assets/images/custom/img-mv9frwi7-f7253670.webp",
+    "assets/images/custom/img-mv9frwn6-74bc01c3.webp",
+    "assets/images/custom/img-mv9frx8p-4c7d93bd.webp",
+    "assets/images/custom/img-mv9frxax-9f2ac7c7.webp",
+    "assets/images/custom/img-mv9fry6d-bc22c9a7.webp",
+    "assets/images/custom/img-mv9frxur-2e1e4103.webp"
+  ],
+  "letter": {
+    "text": "Gửi cô gái bé nhỏ của anh\n\nAnh chúc em ngày 20/10 lúc nào cũng xinh đẹp, may mắn, nhiều sức khỏe và lúc nào cũng vui vẻ. Anh mong rằng em sẽ đồng hành cùng anh trên chặng đường phía trước.\n\nCảm ơn em vì tất cả. 🫶\nAnh yêu em bé của anh.",
+    "image": "assets/images/custom/img-mv9frz7j-367c5ad9.webp",
+    "caption": "♥"
+  },
+  "bgMusic": "musics/noinaycoanh.mp3",
+  "bgVolume": 0.55,
+  "showWatermark": false
+}

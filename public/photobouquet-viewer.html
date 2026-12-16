@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#000000">
+    <title>Bó hoa kỷ niệm · DLove</title>
+    <meta name="description" content="Một món quà nhỏ dành riêng cho bạn.">
+    <link rel="icon" href="/assets/icons/heart.svg" type="image/svg+xml">
+    <script>
+      (function () {
+        var params = new URLSearchParams(location.search);
+        var giftId = params.get('id');
+        var isPreview = params.get('preview') === '1';
+        var stageParam = params.get('stage') || (isPreview ? 'bouquet' : '');
+        var wantAutostart = params.get('autostart') === '1' || stageParam === 'rain' || stageParam === 'letter';
+
+        if (!location.search || isPreview || location.search.indexOf('template=') !== -1 || giftId) {
+          var nextSearch = '?fc8e1763db7249b6'
+            + (giftId ? '&id=' + encodeURIComponent(giftId) : '')
+            + (wantAutostart ? '&autostart=1' : '');
+          history.replaceState(null, '', location.pathname + nextSearch);
+        }
+
+        var DEFAULT_BOUQUET = {
+          websiteId: 'fc8e1763db7249b6',
+          productType: 'photobouquet',
+          configVersion: 1,
+          enableRain: true,
+          enableLetter: true,
+          bouquetImages: [
+            '/assets/photobouquet-media/img-mv9ff31o-dfa55b96.webp',
+            '/assets/photobouquet-media/img-mv9ff31n-3289da58.webp',
+            '/assets/photobouquet-media/img-mv9ff311-d601e157.webp',
+            '/assets/photobouquet-media/img-mv9ff4b2-12fbbfbf.webp',
+            '/assets/photobouquet-media/img-mv9ff4bn-c755de6e.webp',
+            '/assets/photobouquet-media/img-mv9ff4no-4d158d95.webp'
+          ],
+          bouquetCutouts: [true, true, true, true, true, true],
+          flyingTexts: [
+            'Chúc em luôn vui vẻ và hạnh phúc',
+            'Chúc em luôn xinh đẹp',
+            'Chúc em luôn yêu đời',
+            'Chúc mừng ngày phụ nữ việt nam',
+            '20/10',
+            'yêu em',
+            'chúc em thật nhiều may mắn',
+            'mãi yêu em',
+            'Mong mọi điều dịu dàng sẽ đến với em'
+          ],
+          flyingImages: [
+            '/assets/photobouquet-media/img-mv9ff5ct-de6b308e.webp',
+            '/assets/photobouquet-media/img-mv9ff5gb-cc2c8ac1.webp',
+            '/assets/photobouquet-media/img-mv9ff5p4-dc653f03.webp',
+            '/assets/photobouquet-media/img-mv9ff6bw-67edccaa.webp',
+            '/assets/photobouquet-media/img-mv9ff6ga-62fbedfb.webp',
+            '/assets/photobouquet-media/img-mv9ff6qw-732edd32.webp',
+            '/assets/photobouquet-media/img-mv9ff7kq-a2e6d362.webp',
+            '/assets/photobouquet-media/img-mv9ff7m4-cb0fa0f4.webp',
+            '/assets/photobouquet-media/img-mv9ff7sy-b5df609a.webp',
+            '/assets/photobouquet-media/img-mv9ff8oe-24f4ebb5.webp'
+          ],
+          letter: {
+            text: 'Gửi cô gái bé nhỏ của anh\n\nAnh chúc em ngày 20/10 lúc nào cũng xinh đẹp, may mắn, nhiều sức khỏe và lúc nào cũng vui vẻ. Anh mong rằng em sẽ đồng hành cùng anh trên chặng đường phía trước.\nCảm ơn em vì tất cả. 🫶\nAnh yêu em bé của anh.',
+            photo: '/assets/photobouquet-media/img-mv9ff4b2-12fbbfbf.webp',
+            envelope: {
+              topLine: 'Dành tặng em',
+              headline: '20/10',
+              bottomLine: 'Một chút yêu thương'
+            }
+          },
+          bgMusic: '/assets/photobouquet-media/audio-mv9ff9kg-7edf2bd9.mp3',
+          palette: 'hongdon',
+          flyingHearts: true,
+          showWatermark: false
+        };
+
+        function mapEditorToBouquet(cfg) {
+          if (!cfg) return DEFAULT_BOUQUET;
+          if (cfg.appTitle) document.title = cfg.appTitle;
+          var imgs = (cfg.sphereImages && cfg.sphereImages.length) ? cfg.sphereImages : DEFAULT_BOUQUET.bouquetImages;
+          var rainImgs = (cfg.flyingImages && cfg.flyingImages.length) ? cfg.flyingImages : DEFAULT_BOUQUET.flyingImages;
+          var texts = (cfg.morphTexts && cfg.morphTexts.length) ? cfg.morphTexts : DEFAULT_BOUQUET.flyingTexts;
+          var l = cfg.letter || {};
+          return {
+            websiteId: cfg.websiteId || 'custom',
+            productType: 'photobouquet',
+            configVersion: 1,
+            enableRain: cfg.enableSphereFlyingImages !== false,
+            enableLetter: cfg.enableLetter !== false,
+            bouquetImages: imgs.slice(0, 6),
+            bouquetCutouts: imgs.slice(0, 6).map(function () { return false; }),
+            flyingTexts: texts,
+            flyingImages: rainImgs,
+            letter: {
+              text: l.text || DEFAULT_BOUQUET.letter.text,
+              photo: l.image || DEFAULT_BOUQUET.letter.photo,
+              envelope: {
+                topLine: 'Dành tặng em',
+                headline: cfg.appTitle || 'DLove',
+                bottomLine: l.caption || 'Một chút yêu thương'
+              }
+            },
+            bgMusic: cfg.bgMusic || DEFAULT_BOUQUET.bgMusic,
+            palette: cfg.palette || 'hongdon',
+            flyingHearts: true,
+            showWatermark: false
+          };
+        }
+
+        var origFetch = window.fetch.bind(window);
+        window.fetch = async function (input, init) {
+          var url = typeof input === 'string' ? input : (input && input.url) || '';
+          if (url.indexOf('apiv2.deargift.online') !== -1) {
+            var payload = DEFAULT_BOUQUET;
+            if (isPreview) {
+              try {
+                var raw = localStorage.getItem('WOMENDAY_CONFIG');
+                if (raw) payload = mapEditorToBouquet(JSON.parse(raw));
+              } catch (e) {}
+            } else if (giftId) {
+              try {
+                var r = await origFetch('/api/gifts/' + encodeURIComponent(giftId));
+                var j = await r.json();
+                if (j && j.success && j.data) payload = mapEditorToBouquet(j.data);
+              } catch (e) {}
+            }
+            return new Response(JSON.stringify({ success: true, data: payload }), {
+              status: 200,
+              headers: { 'Content-Type': 'application/json' }
+            });
+          }
+          return origFetch(input, init);
+        };
+
+        if (stageParam === 'bouquet') {
+          window.addEventListener('DOMContentLoaded', function () {
+            var tries = 0;
+            var timer = setInterval(function () {
+              tries++;
+              var revealBtn = document.querySelector('.bouquet-reveal');
+              if (revealBtn && !revealBtn.disabled) {
+                clearInterval(timer);
+                revealBtn.click();
+              }
+              if (tries > 50) clearInterval(timer);
+            }, 150);
+          });
+        } else if (stageParam === 'letter') {
+          window.addEventListener('DOMContentLoaded', function () {
+            var lTries = 0;
+            var lTimer = setInterval(function () {
+              lTries++;
+              var lBtn = Array.from(document.querySelectorAll('button')).find(function (b) {
+                return /lá thư|mở thư|💌/i.test((b.textContent || '') + ' ' + (b.getAttribute('aria-label') || '') + ' ' + (b.title || ''));
+              });
+              if (lBtn) {
+                clearInterval(lTimer);
+                lBtn.click();
+              }
+              if (lTries > 50) clearInterval(lTimer);
+            }, 120);
+          });
+        }
+      })();
+    </script>
+  <script type="module" crossorigin src="/assets/main-BKAnoPHH.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/codeProtection-z-qAuAV-.js">
+  <link rel="modulepreload" crossorigin href="/assets/three-d8fy4KIa.js">
+  <link rel="modulepreload" crossorigin href="/assets/fiber-BqCbwEhG.js">
+  <link rel="modulepreload" crossorigin href="/assets/bouquetLayout-DSuCqh9V.js">
+  <link rel="modulepreload" crossorigin href="/assets/config-Bip3uH6y.js">
+  <link rel="modulepreload" crossorigin href="/assets/StarField-DP_V04Dv.js">
+  <link rel="modulepreload" crossorigin href="/assets/envelopeText-DhveMt5J.js">
+  <link rel="modulepreload" crossorigin href="/assets/envelopePreview-31UlykVG.js">
+  <link rel="modulepreload" crossorigin href="/assets/post-aKz0fq4F.js">
+  <link rel="modulepreload" crossorigin href="/assets/templateConst-C7oU-DdW.js">
+  <link rel="modulepreload" crossorigin href="/assets/studioStorage-Bd8P3yNn.js">
+  <link rel="modulepreload" crossorigin href="/assets/taiCauHinh-D8yjfRoF.js">
+  <link rel="modulepreload" crossorigin href="/assets/DLoveLogo-BIv9U4on.js">
+  <link rel="modulepreload" crossorigin href="/assets/global-DZ5JdR5C.js">
+  <link rel="stylesheet" crossorigin href="/assets/dloveLogo-D8kZ4Lma.css">
+  <link rel="stylesheet" crossorigin href="/assets/global-CillIHBV.css">
+</head>
+<body>
+    <div id="root"></div>
+</body>
+</html>

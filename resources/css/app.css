@@ -1,0 +1,127 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+@source '../**/*.vue';
+
+@theme {
+    --font-sans: 'Be Vietnam Pro', ui-sans-serif, system-ui, sans-serif;
+}
+
+@keyframes floatSlow {
+    0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-10px) rotate(1.5deg);
+    }
+}
+
+@keyframes floatReverse {
+    0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+    50% {
+        transform: translateY(8px) rotate(-2deg);
+    }
+}
+
+@keyframes shimmerGradient {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+@keyframes pulseSoft {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(244, 63, 126, 0.32);
+    }
+    50% {
+        box-shadow: 0 0 0 12px rgba(244, 63, 126, 0);
+    }
+}
+
+@keyframes spinOrbit {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes spinOrbitReverse {
+    from {
+        transform: rotate(360deg);
+    }
+    to {
+        transform: rotate(0deg);
+    }
+}
+
+@keyframes heartBeat3D {
+    0%, 100% {
+        transform: scale(1) rotateY(0deg);
+    }
+    25% {
+        transform: scale(1.07) rotateY(14deg);
+    }
+    50% {
+        transform: scale(1.02) rotateY(0deg);
+    }
+    75% {
+        transform: scale(1.08) rotateY(-14deg);
+    }
+}
+
+.animate-spin-orbit {
+    animation: spinOrbit 14s linear infinite;
+}
+
+.animate-spin-orbit-fast {
+    animation: spinOrbit 9s linear infinite;
+}
+
+.animate-spin-orbit-reverse {
+    animation: spinOrbitReverse 18s linear infinite;
+}
+
+.animate-heart-3d {
+    animation: heartBeat3D 4.5s ease-in-out infinite;
+    transform-style: preserve-3d;
+}
+
+.animate-float-slow {
+    animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+.animate-float-reverse {
+    animation: floatReverse 6.5s ease-in-out infinite;
+}
+
+.animate-shimmer-text {
+    background: linear-gradient(120deg, #db2767, #f43f7e, #fb7185, #ec4899, #db2767);
+    background-size: 220% 220%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmerGradient 5s ease infinite;
+}
+
+.animate-pulse-soft {
+    animation: pulseSoft 2.4s infinite;
+}
+
+.sakura-glass {
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
