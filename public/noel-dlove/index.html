@@ -24,29 +24,70 @@
         </div>
         <div class="choice-label">
           <div>
-            <h2 id="photo-title">Cây thông ảnh</h2>
+            <h2 id="photo-title">Cây thông Noel</h2>
             <p>Trang trí thiệp và lưu ảnh</p>
           </div>
           <span class="choice-arrow" aria-hidden="true">→</span>
         </div>
       </a>
 
-      <section class="choice" aria-labelledby="video-title">
+      <a class="choice" href="web/index.html" aria-labelledby="video-title">
         <div class="preview preview-video">
-          <video controls playsinline muted preload="none" width="450" height="800"
-            poster="assets/previews/cay-thong-video.jpg" aria-label="Xem thử video cây thông tuyết">
-            <source src="assets/previews/cay-thong-video.mp4" type="video/mp4">
-          </video>
+          <canvas id="preview3d" width="450" height="600" aria-label="Xem thử cây thông Noel 3D"></canvas>
         </div>
-        <a class="choice-label" href="tuyet/index.html" aria-labelledby="video-title">
+        <div class="choice-label">
           <div>
-            <h2 id="video-title">Cây thông video</h2>
-            <p>Tên hóa từ tuyết, lưu video 9:16</p>
+            <h2 id="video-title">Cây thông Noel 3D</h2>
+            <p>Cây thông 3D tương tác, lưu video & ảnh</p>
           </div>
           <span class="choice-arrow" aria-hidden="true">→</span>
-        </a>
-      </section>
+        </div>
+      </a>
     </div>
   </main>
+  <script>
+    (() => {
+      const c = document.getElementById('preview3d');
+      if (!c) return;
+      const ctx = c.getContext('2d');
+      const pts = Array.from({ length: 280 }, (_, i) => {
+        const p = i / 280;
+        const a = p * Math.PI * 18;
+        const r = p * 125;
+        return { x: Math.cos(a) * r, y: -150 + p * 280, z: Math.sin(a) * r, orb: i % 12 === 0 };
+      });
+      let rot = 0;
+      function draw(t) {
+        rot += 0.015;
+        const g = ctx.createRadialGradient(c.width / 2, c.height * 0.45, 20, c.width / 2, c.height / 2, 320);
+        g.addColorStop(0, '#192242');
+        g.addColorStop(1, '#090d1a');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, c.width, c.height);
+
+        const list = pts.map((pt) => {
+          const x1 = pt.x * Math.cos(rot) - pt.z * Math.sin(rot);
+          const z1 = pt.x * Math.sin(rot) + pt.z * Math.cos(rot);
+          const s = 420 / (420 + z1 + 220);
+          return { x: c.width / 2 + x1 * s, y: c.height / 2 + pt.y * s, r: (pt.orb ? 4.2 : 2.1) * s, z: z1, orb: pt.orb };
+        }).sort((a, b) => b.z - a.z);
+
+        for (const p of list) {
+          ctx.fillStyle = p.orb ? '#ffd166' : '#2dd4bf';
+          ctx.globalAlpha = p.orb ? (0.7 + 0.3 * Math.sin(t * 0.005)) : 0.8;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, Math.max(0.8, p.r), 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = '#ffe066';
+        ctx.font = '24px Georgia, serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('★', c.width / 2, c.height / 2 - 155);
+        requestAnimationFrame(draw);
+      }
+      requestAnimationFrame(draw);
+    })();
+  </script>
 </body>
 </html>
