@@ -320,7 +320,7 @@ import { computed, onMounted, ref } from 'vue';
 import AOS from 'aos';
 import { DLOVE_TEMPLATES } from '../data/templates';
 
-const categories = ['Tất cả danh mục', 'Tình yêu', 'Ngày Phụ Nữ', 'Valentine', 'Sinh nhật', 'Ngày Nhà Giáo', 'Lễ hội', 'Tết', '3D'];
+const categories = ['Tất cả danh mục', 'Tình yêu', 'Thiệp cưới', 'Ngày Phụ Nữ', 'Valentine', 'Sinh nhật', 'Ngày Nhà Giáo', 'Lễ hội', 'Tết', '3D'];
 const activeCategory = ref('Tất cả danh mục');
 const searchQuery = ref('');
 
